@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://3ddccj.csb.app/sitemap.xml
+Sitemap: https://477jw4.csb.app/sitemap.xml

@@ -1,20 +1,22 @@
-/* Custom Makory - CodeSandbox set: blueprint drafting table theme */
+/* Custom Makory - CodeSandbox set: technical blueprint drawing sheet */
 :root {
-  --board: #17507F;
-  --board-deep: #0C2C4C;
-  --board-ink: #0A2138;
-  --paper: #FBFDFF;
-  --paper-pale: #EFF5FB;
-  --ink: #1B2A3A;
-  --ink-soft: #54687C;
+  --bp: #10365C;
+  --bp-deep: #0D2B4A;
+  --bp-ink: #071A2C;
+  --bp-panel: rgba(7, 26, 44, 0.45);
+  --text: #EAF3FB;
+  --pale: #B9D2E8;
+  --muted: #8FB0CC;
+  --cyan: #9CC8EE;
   --gold: #FFCC00;
-  --gold-dark: #8A6D00;
-  --line: rgba(255, 255, 255, 0.16);
-  --line-fine: rgba(255, 255, 255, 0.07);
-  --rule: #C9D9E8;
-  --c-signage: #17507F;
-  --c-gifts: #9A6206;
-  --c-awards: #5E3A7A;
+  --gold-dark: #0A2138;
+  --line-strong: rgba(255, 255, 255, 0.88);
+  --line-soft: rgba(255, 255, 255, 0.38);
+  --line-faint: rgba(255, 255, 255, 0.18);
+  --grid-major: rgba(147, 197, 240, 0.15);
+  --grid-minor: rgba(147, 197, 240, 0.06);
+  --mono: "Consolas", "Lucida Console", "Courier New", monospace;
+  --sans: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -24,118 +26,105 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px),
-    linear-gradient(var(--line-fine) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line-fine) 1px, transparent 1px),
-    var(--board);
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px),
+    var(--bp);
   background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
-  color: var(--ink);
-  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  font-family: var(--sans);
   font-size: 17px;
   line-height: 1.66;
 }
 
-/* Header: deep navy title band, drawn like a drawing frame header */
-.site-header { margin: 0; }
+/* Header: the top frame of the drawing sheet */
+.site-header { margin: 0; border-bottom: 2px solid var(--line-strong); }
 
-.book-band {
-  background: linear-gradient(180deg, var(--board-ink) 0%, var(--board-deep) 85%);
-  color: #EAF2FA;
-  padding: 26px 22px 24px;
+.frame-top {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 26px 22px 20px;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 20px;
-  border-bottom: 2px solid #FFFFFF;
+  gap: 24px;
 }
 
-.book-line {
-  margin: 0 0 8px;
+.frame-line {
+  margin: 0 0 10px;
+  font-family: var(--mono);
   font-size: 11.5px;
   letter-spacing: 2.2px;
   color: var(--gold);
-  font-family: "Consolas", "Lucida Console", monospace;
+  text-transform: uppercase;
 }
 
 .wordmark {
   color: #FFFFFF;
   text-decoration: none;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 42px;
+  font-family: var(--sans);
+  font-size: 36px;
   font-weight: 700;
-  letter-spacing: 0.5px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
   line-height: 1.1;
 }
 
 .tagline {
-  margin: 8px 0 0;
-  max-width: 620px;
-  color: #BCD2E8;
+  margin: 9px 0 0;
+  max-width: 600px;
+  color: var(--pale);
   font-size: 15.5px;
 }
 
-/* Title block stamp, top right of the drawing frame */
-.hang-tag {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1.5px solid #FFFFFF;
-  outline: 1px dashed rgba(255, 255, 255, 0.55);
-  outline-offset: 4px;
-  color: #FFFFFF;
-  font-family: "Consolas", "Lucida Console", monospace;
-  font-size: 12.5px;
+/* Small spec box at the top corner of the frame */
+.frame-spec {
+  border: 1.5px solid var(--line-strong);
+  padding: 10px 14px;
+  font-family: var(--mono);
+  font-size: 12px;
   letter-spacing: 1.4px;
-  text-align: center;
-  padding: 14px 16px 12px;
-  line-height: 1.7;
-  transform: none;
-  box-shadow: none;
-  position: relative;
+  color: var(--pale);
   white-space: nowrap;
+  position: relative;
 }
 
-.tag-hole {
-  display: block;
-  width: 11px;
-  height: 11px;
-  margin: 0 auto 8px;
-  border: 2px solid var(--gold);
-  border-radius: 50%;
-  background: var(--board-deep);
+.frame-spec::before {
+  content: "+";
+  position: absolute;
+  top: -11px;
+  left: -7px;
+  color: var(--cyan);
+  font-size: 14px;
 }
 
-/* Gold scale ruler strip under the band */
-.tape-strip {
-  height: 14px;
-  background:
-    repeating-linear-gradient(90deg, var(--board-ink) 0 1.5px, transparent 1.5px 12px),
-    repeating-linear-gradient(90deg, var(--board-ink) 0 2px, transparent 2px 60px),
-    var(--gold);
-  border-bottom: 1px solid var(--board-ink);
-}
+.frame-spec p { margin: 0; line-height: 1.9; display: flex; justify-content: space-between; gap: 18px; }
+.frame-spec b { color: #FFFFFF; font-weight: 700; }
 
-/* Navigation: a translucent sheet strip pinned under the ruler */
-.book-nav {
-  background: rgba(8, 30, 54, 0.55);
-  padding: 14px 22px 16px;
+/* Navigation: boxed white-outline tabs, like drawing-sheet tabs */
+.sheet-tabs {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 4px 22px 18px;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 34px;
-  border-bottom: 3px solid #FFFFFF;
+  gap: 8px 36px;
 }
 
-.nav-group { min-width: 200px; }
+.nav-group { min-width: 220px; }
 
 .nav-label {
   display: block;
+  font-family: var(--mono);
   font-size: 11px;
   letter-spacing: 2px;
   color: var(--gold);
-  font-family: "Consolas", "Lucida Console", monospace;
-  margin-bottom: 6px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
 }
 
-.cloth-dot {
+.tab-marker {
   display: inline-block;
   width: 8px;
   height: 8px;
@@ -148,32 +137,56 @@ body {
 .dot-blue { background: #4FA3E3; }
 .dot-rust { background: #E08A3C; }
 
-.book-nav nav a {
-  color: #EAF2FA;
+.tab-link {
+  display: inline-block;
+  color: #FFFFFF;
   text-decoration: none;
-  font-size: 14.5px;
-  margin-right: 14px;
-  line-height: 2;
-  border-bottom: 1px dashed rgba(255, 255, 255, 0.35);
+  font-size: 13.5px;
+  letter-spacing: 0.6px;
+  border: 1px solid var(--line-soft);
+  padding: 3px 10px;
+  margin: 0 6px 8px 0;
+  line-height: 1.7;
+  background: rgba(7, 26, 44, 0.25);
 }
 
-.book-nav nav a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+.tab-link:hover { border-color: var(--gold); color: var(--gold); }
 
-/* Page head: the drawing's title area on the blue board */
+/* Page head: a framed drawing area with crosshair corners */
 main { max-width: 1060px; margin: 0 auto; padding: 0 18px 10px; }
 
-.page-head { padding: 30px 6px 6px; --accent: #FFFFFF; }
-.page-head.coll-signage { --accent: #9CC8EE; }
-.page-head.coll-gifts { --accent: #F2C14E; }
-.page-head.coll-awards { --accent: #C9A6E0; }
-.page-head.coll-workshop { --accent: #FFFFFF; }
+.page-head {
+  margin-top: 26px;
+  border: 1.5px solid var(--line-strong);
+  padding: 26px 28px 24px;
+  position: relative;
+  display: flex;
+  gap: 30px;
+  align-items: flex-end;
+  background: rgba(13, 43, 74, 0.35);
+}
+
+.page-head::before,
+.page-head::after {
+  font-family: var(--mono);
+  color: var(--cyan);
+  font-size: 16px;
+  position: absolute;
+  line-height: 1;
+}
+
+.page-head::before { content: "+"; top: 6px; left: 10px; }
+.page-head::after { content: "+"; bottom: 6px; right: 10px; }
+
+.head-main { flex: 1 1 auto; min-width: 0; }
 
 .pattern-label {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
+  font-family: var(--mono);
   font-size: 11.5px;
   letter-spacing: 2px;
   color: var(--gold);
-  font-family: "Consolas", "Lucida Console", monospace;
+  text-transform: uppercase;
 }
 
 .pattern-label b { color: #FFFFFF; }
@@ -181,223 +194,411 @@ main { max-width: 1060px; margin: 0 auto; padding: 0 18px 10px; }
 .page-head h1 {
   margin: 0;
   color: #FFFFFF;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 37px;
-  line-height: 1.22;
-  font-weight: 700;
+  font-family: var(--sans);
+  font-size: 34px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: 1.2px;
   max-width: 820px;
 }
 
-/* Dimension line divider with arrow ticks */
-.stitch-rule {
-  margin: 18px 0 4px;
-  height: 2px;
-  background: var(--accent);
+/* Dashed dimension line with end ticks and a centre label */
+.dim-line {
+  margin: 20px 0 4px;
+  border-top: 1.5px dashed var(--line-strong);
   position: relative;
+  height: 0;
 }
 
-.stitch-diamond {
+.dim-line::before,
+.dim-line::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  width: 1.5px;
+  height: 12px;
+  background: var(--line-strong);
+}
+
+.dim-line::before { left: 0; }
+.dim-line::after { right: 0; }
+
+.dim-line span {
   position: absolute;
   left: 50%;
-  top: 50%;
-  width: 9px;
-  height: 9px;
-  background: var(--board);
-  border: 2px solid var(--accent);
-  transform: translate(-50%, -50%) rotate(45deg);
+  top: -9px;
+  transform: translateX(-50%);
+  background: var(--bp-deep);
+  padding: 0 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--cyan);
 }
 
-/* Photo: a print pinned to the board, white border and dimension caption */
+/* Photo: a figure print taped to the sheet, technical caption */
 .page-photo {
-  margin: 20px 0 6px;
-  background: #FFFFFF;
-  padding: 10px 10px 6px;
-  border: 1px solid var(--board-ink);
-  box-shadow: 8px 8px 0 rgba(6, 24, 44, 0.35);
-  max-width: 760px;
+  margin: 22px 0 4px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 9px 9px 5px;
+  border: 1.5px solid var(--line-strong);
+  max-width: 740px;
 }
 
 .page-photo img { display: block; width: 100%; height: auto; }
 
 .page-photo figcaption {
-  font-family: "Consolas", "Lucida Console", monospace;
+  font-family: var(--mono);
   font-size: 11.5px;
   letter-spacing: 1.2px;
-  color: var(--board-deep);
+  color: var(--cyan);
   padding: 7px 2px 3px;
   text-transform: uppercase;
 }
 
-/* Homepage figures strip: four title-block cells */
+/* Engineering title block, bottom corner of the homepage sheet */
+.title-block {
+  flex: 0 0 318px;
+  border: 2px solid #FFFFFF;
+  background: rgba(7, 26, 44, 0.5);
+  padding: 14px 16px 10px;
+}
+
+.tb-name {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 3px;
+  color: #FFFFFF;
+}
+
+.tb-desc {
+  margin: 3px 0 12px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 1.6px;
+  color: var(--gold);
+}
+
+.tb-rows p {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 5px 0;
+  border-top: 1px dashed var(--line-soft);
+  font-size: 13px;
+}
+
+.tb-rows span {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  color: var(--muted);
+  padding-top: 2px;
+  white-space: nowrap;
+}
+
+.tb-rows b { color: var(--text); font-weight: 600; text-align: right; }
+
+/* Homepage figures strip: four revision-table cells */
 .glance {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  border: 1.5px solid #FFFFFF;
+  border: 1.5px solid var(--line-strong);
   margin: 22px 0 4px;
-  background: rgba(8, 30, 54, 0.45);
+  background: var(--bp-panel);
 }
 
 .glance-cell {
   padding: 14px 12px 12px;
   text-align: center;
-  border-right: 1px dashed rgba(255, 255, 255, 0.45);
+  border-right: 1px dashed var(--line-soft);
 }
 
 .glance-cell:last-child { border-right: none; }
 
 .glance-cell .num {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 30px;
-  color: var(--gold);
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 29px;
+  letter-spacing: 2px;
+  color: #FFFFFF;
   line-height: 1.1;
 }
 
 .glance-cell .lbl {
-  margin: 3px 0 0;
-  font-size: 11.5px;
+  margin: 4px 0 0;
+  font-family: var(--mono);
+  font-size: 11px;
   letter-spacing: 1.6px;
   text-transform: uppercase;
-  color: #DCE9F6;
-  font-family: "Consolas", "Lucida Console", monospace;
+  color: var(--gold);
 }
 
-/* Article: the sheet of vellum pinned over the board */
+/* Article: drawn straight onto the sheet, pale line work on blue */
 .entry {
-  background: var(--paper);
-  border: 1px solid var(--board-ink);
-  box-shadow: 10px 10px 0 rgba(6, 24, 44, 0.3);
+  background: var(--bp-panel);
+  border: 1px solid var(--line-soft);
   padding: 30px 40px 34px;
   margin: 22px 0 30px;
+  color: var(--text);
+  position: relative;
+}
+
+.entry::before {
+  content: "+";
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  font-family: var(--mono);
+  color: var(--cyan);
+  font-size: 15px;
+  line-height: 1;
 }
 
 .entry h2 {
-  font-family: Georgia, "Times New Roman", serif;
-  color: var(--board-deep);
-  font-size: 25px;
-  line-height: 1.3;
-  margin: 30px 0 10px;
-  padding-bottom: 7px;
-  border-bottom: 2px solid var(--board);
-  position: relative;
+  font-family: var(--sans);
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  margin: 32px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--line-soft);
 }
 
 .entry h2:first-child { margin-top: 0; }
 
-.entry h3 {
-  color: var(--board-deep);
-  font-size: 19px;
-  margin: 22px 0 8px;
-  font-family: "Consolas", "Lucida Console", monospace;
-  letter-spacing: 0.4px;
+.entry h2::before {
+  content: "+";
+  font-family: var(--mono);
+  color: var(--gold);
+  margin-right: 9px;
+  font-size: 17px;
 }
 
-.entry p { margin: 0 0 14px; }
+.entry h3 {
+  color: var(--cyan);
+  font-size: 15.5px;
+  margin: 24px 0 8px;
+  font-family: var(--mono);
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
 
-.entry a { color: var(--board); font-weight: 600; }
-.entry a:hover { color: var(--gold-dark); }
+.entry p { margin: 0 0 14px; color: var(--text); }
+
+.entry a { color: var(--cyan); font-weight: 600; text-decoration-color: rgba(156, 200, 238, 0.5); }
+.entry a:hover { color: var(--gold); }
 
 .entry ul { padding-left: 22px; }
 .entry ul li { margin-bottom: 6px; }
-.entry ul li::marker { color: var(--board); }
+.entry ul li::marker { color: var(--gold); }
 .entry ol li { margin-bottom: 6px; }
-.entry ol li::marker { color: var(--c-gifts); font-weight: 700; }
+.entry ol li::marker { color: var(--cyan); font-weight: 700; }
 
 .entry table {
   width: 100%;
   border-collapse: collapse;
   margin: 16px 0 20px;
   font-size: 15.5px;
+  border: 1px solid var(--line-soft);
 }
 
 .entry table th {
-  background: var(--board-deep);
+  background: rgba(255, 255, 255, 0.07);
   color: #FFFFFF;
   text-align: left;
   padding: 9px 12px;
-  font-family: "Consolas", "Lucida Console", monospace;
-  font-size: 13.5px;
-  letter-spacing: 1px;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  border-bottom: 1.5px solid var(--line-strong);
 }
 
 .entry table td {
   padding: 8px 12px;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px dashed var(--line-faint);
+  color: var(--text);
 }
 
-.entry table tr:last-child td { border-bottom: 3px solid var(--board-deep); }
+.entry table tr:last-child td { border-bottom: none; }
 
-/* Hub pages: service print thumbnails */
+/* Hub pages: service figure thumbnails */
 .swatch-thumb {
   display: block;
   width: 100%;
   max-width: 520px;
   height: auto;
-  background: #FFFFFF;
+  background: rgba(255, 255, 255, 0.05);
   padding: 7px;
-  border: 1px solid var(--board-ink);
-  box-shadow: 5px 5px 0 rgba(23, 80, 127, 0.25);
+  border: 1.5px solid var(--line-strong);
   margin: 4px 0 14px;
 }
 
-/* Order panel: a revision note box pinned to the sheet */
+/* Order panel: a revision note boxed on the sheet, gold action */
 .cut-panel {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 18px;
-  background: var(--paper-pale);
-  border: 1.5px solid var(--board-deep);
-  border-top: 6px solid var(--gold);
+  background: rgba(7, 26, 44, 0.6);
+  border: 1.5px solid var(--line-strong);
   padding: 18px 20px;
   margin: 24px 0 20px;
+  position: relative;
+}
+
+.cut-panel::before {
+  content: "REV. NOTE";
+  position: absolute;
+  top: -9px;
+  left: 14px;
+  background: var(--bp-deep);
+  padding: 0 8px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 2px;
+  color: var(--gold);
 }
 
 .cut-panel .op-title {
   margin: 0 0 5px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 20px;
-  color: var(--board-deep);
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #FFFFFF;
 }
 
-.cut-panel p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+.cut-panel p { margin: 0; font-size: 15.5px; color: var(--pale); }
 
 .op-btns { display: flex; flex-direction: column; gap: 9px; flex-shrink: 0; }
 
 .btn-gold {
   background: var(--gold);
-  color: var(--board-ink) !important;
+  color: var(--gold-dark) !important;
   text-decoration: none;
   font-weight: 700;
+  letter-spacing: 0.8px;
   padding: 11px 18px;
   text-align: center;
-  border: 1.5px solid var(--board-ink);
+  border: 1.5px solid var(--gold);
   font-size: 15px;
   white-space: nowrap;
 }
 
-.btn-gold:hover { background: #FFD92E; }
+.btn-gold:hover { background: #FFD92E; color: var(--gold-dark) !important; }
 
 .btn-outline {
   background: transparent;
-  color: var(--board-deep) !important;
+  color: #FFFFFF !important;
   text-decoration: none;
   font-weight: 600;
+  letter-spacing: 0.8px;
   padding: 10px 18px;
   text-align: center;
-  border: 1.5px solid var(--board-deep);
+  border: 1.5px solid var(--line-strong);
   font-size: 15px;
   white-space: nowrap;
 }
 
-.btn-outline:hover { background: #FFFFFF; }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold) !important; }
 
-/* Footer: the drawing frame's bottom title strip */
+/* Homepage parts list: the sixteen services as numbered parts */
+.parts-list {
+  border: 1.5px solid var(--line-strong);
+  background: var(--bp-panel);
+  padding: 24px 28px 26px;
+  margin: 0 0 30px;
+  position: relative;
+}
+
+.parts-list::before {
+  content: "+";
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  font-family: var(--mono);
+  color: var(--cyan);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.parts-label {
+  margin: 0 0 8px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.parts-list h2 {
+  margin: 0 0 16px;
+  color: #FFFFFF;
+  font-family: var(--sans);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+}
+
+.parts-list table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15.5px;
+  border: 1px solid var(--line-soft);
+}
+
+.parts-list th {
+  background: rgba(255, 255, 255, 0.07);
+  color: #FFFFFF;
+  text-align: left;
+  padding: 9px 12px;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  border-bottom: 1.5px solid var(--line-strong);
+}
+
+.parts-list td {
+  padding: 8px 12px;
+  border-bottom: 1px dashed var(--line-faint);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.6px;
+}
+
+.parts-list td a {
+  color: var(--cyan);
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 15.5px;
+  letter-spacing: 0;
+}
+
+.parts-list td a:hover { color: var(--gold); }
+
+.parts-list .pl-num { color: var(--gold); font-weight: 700; }
+
+.parts-list tr:last-child td { border-bottom: none; }
+
+/* Footer: the bottom frame strip of the drawing */
 .site-footer {
-  background: var(--board-ink);
-  color: #C9DCEF;
+  background: var(--bp-ink);
+  color: var(--pale);
   margin-top: 8px;
-  border-top: 2px solid #FFFFFF;
+  border-top: 2px solid var(--line-strong);
 }
 
 .footer-inner {
@@ -411,9 +612,9 @@ main { max-width: 1060px; margin: 0 auto; padding: 0 18px 10px; }
 
 .site-footer h3 {
   color: #FFFFFF;
-  font-family: "Consolas", "Lucida Console", monospace;
-  font-size: 14px;
-  letter-spacing: 2px;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  letter-spacing: 2.4px;
   margin: 0 0 10px;
   text-transform: uppercase;
 }
@@ -422,7 +623,7 @@ main { max-width: 1060px; margin: 0 auto; padding: 0 18px 10px; }
 
 .site-footer nav a {
   display: block;
-  color: #C9DCEF;
+  color: var(--pale);
   text-decoration: none;
   font-size: 15px;
   line-height: 2;
@@ -434,7 +635,7 @@ main { max-width: 1060px; margin: 0 auto; padding: 0 18px 10px; }
   max-width: 1060px;
   margin: 0 auto;
   padding: 14px 22px 24px;
-  border-top: 1px dashed rgba(255, 255, 255, 0.4);
+  border-top: 1px dashed var(--line-soft);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -449,22 +650,26 @@ main { max-width: 1060px; margin: 0 auto; padding: 0 18px 10px; }
 }
 
 .copyright {
-  font-size: 13px;
-  color: #93AECD;
-  font-family: "Consolas", "Lucida Console", monospace;
+  font-size: 12.5px;
+  color: var(--muted);
+  font-family: var(--mono);
+  letter-spacing: 0.6px;
   margin: 0;
 }
 
 @media (max-width: 760px) {
-  .wordmark { font-size: 32px; }
-  .hang-tag { display: none; }
-  .page-head h1 { font-size: 28px; }
+  .frame-top { flex-direction: column; }
+  .frame-spec { display: none; }
+  .wordmark { font-size: 27px; letter-spacing: 4px; }
+  .page-head { flex-direction: column; align-items: stretch; padding: 20px 18px; }
+  .page-head h1 { font-size: 26px; }
+  .title-block { flex: none; }
   .entry { padding: 22px 18px 26px; }
+  .parts-list { padding: 20px 16px 22px; }
   .glance { grid-template-columns: 1fr 1fr; }
   .glance-cell:nth-child(2) { border-right: none; }
-  .glance-cell { border-bottom: 1px dashed rgba(255, 255, 255, 0.45); }
+  .glance-cell { border-bottom: 1px dashed var(--line-soft); }
   .footer-inner { grid-template-columns: 1fr; }
   .cut-panel { flex-direction: column; align-items: flex-start; }
   .op-btns { flex-direction: row; flex-wrap: wrap; }
-  .book-nav nav a { line-height: 2.4; }
 }
